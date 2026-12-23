@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "playwright": {"type": "stdio", "command": "npx", "args": ["-y", "@playwright/mcp@latest", "--headless"]},
+    "fetch": {"type": "stdio", "command": "uvx", "args": ["mcp-server-fetch"]},
+    "firecrawl": {"type": "stdio", "command": "npx", "args": ["-y", "firecrawl-mcp@latest"], "env": {"FIRECRAWL_API_KEY": "${FIRECRAWL_API_KEY}"}},
+    "apify": {"type": "http", "url": "https://mcp.apify.com", "headers": {"Authorization": "Bearer ${APIFY_TOKEN}"}},
+    "exa": {"type": "http", "url": "https://mcp.exa.ai/mcp"},
+    "tavily": {"type": "http", "url": "https://mcp.tavily.com/mcp/?tavilyApiKey=${TAVILY_API_KEY}"}
+  }
+}
